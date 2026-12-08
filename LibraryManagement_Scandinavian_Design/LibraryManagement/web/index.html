@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library — Scandinavian Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">L</div>
+        <div><strong>Library</strong><span>MANAGEMENT</span></div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+        <button class="nav-item" data-view="books"><span class="nav-icon">▤</span> All books</button>
+        <button class="nav-item" data-action="add"><span class="nav-icon">＋</span> Add a book</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✦</span><strong>A little order,<br>lots of knowledge.</strong><p>Keep your collection organized and easy to explore.</p></div>
+        <div class="profile"><div class="avatar">LM</div><div><strong>Library Admin</strong><small>Administrator</small></div><span class="profile-more">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-dot">/</span><strong id="page-name">Dashboard</strong></div>
+        <div class="top-actions"><span class="date-chip" id="today"></span><button class="icon-button" aria-label="Notifications">♧</button><button class="avatar top-avatar">LM</button></div>
+      </header>
+
+      <section class="content">
+        <div class="welcome-row">
+          <div><p class="eyebrow">YOUR COLLECTION AT A GLANCE</p><h1 id="heading">A calm space for <em>curious minds.</em></h1><p class="subheading">Welcome back. Here's what's happening in your library today.</p></div>
+          <button class="primary-button" id="add-main"><span>＋</span> Add new book</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total collection</span><span class="stat-icon sand">▤</span></div><div class="stat-number" id="total-stat">0</div><div class="stat-foot"><span class="stat-note">Books in your catalog</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Available</span><span class="stat-icon green">✓</span></div><div class="stat-number" id="available-stat">0</div><div class="stat-foot"><span class="status-dot green-dot"></span><span class="stat-note">Ready to borrow</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Checked out</span><span class="stat-icon blue">↗</span></div><div class="stat-number" id="borrowed-stat">0</div><div class="stat-foot"><span class="status-dot blue-dot"></span><span class="stat-note">Currently borrowed</span></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Authors</span><span class="stat-icon peach">✎</span></div><div class="stat-number" id="authors-stat">0</div><div class="stat-foot"><span class="stat-note">Unique authors</span></div></article>
+        </div>
+
+        <section class="panel books-panel">
+          <div class="panel-header"><div><h2>Book collection</h2><p>A thoughtfully organized collection.</p></div><button class="text-button" id="view-all">View all <span>→</span></button></div>
+          <div class="toolbar"><div class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search by title, author or ID..."></div><select id="filter"><option value="all">All books</option><option value="available">Available</option><option value="borrowed">Borrowed</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>BOOK</th><th>AUTHOR</th><th>BOOK ID</th><th>STATUS</th><th class="actions-head">ACTIONS</th></tr></thead><tbody id="book-rows"></tbody></table></div>
+          <div class="empty-state" id="empty-state" hidden><div class="empty-illustration">▤</div><h3>No books found</h3><p>Try a different search or add a new book to your collection.</p><button class="primary-button" id="empty-add">＋ Add a book</button></div>
+          <div class="table-footer"><span id="count-label">Showing 0 books</span><span class="footer-note">Made for better reading ✦</span></div>
+        </section>
+        <footer>Library Management <span>·</span> A simpler way to keep track of knowledge.</footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="book-dialog">
+    <form id="book-form" method="dialog">
+      <div class="dialog-header"><div><p class="eyebrow">COLLECTION DETAILS</p><h2 id="dialog-title">Add a book</h2></div><button type="button" class="close-button" id="close-dialog">×</button></div>
+      <input type="hidden" id="edit-id">
+      <label>Book title<input id="book-title" required maxlength="100" placeholder="e.g. The Alchemist"></label>
+      <label>Author<input id="book-author" required maxlength="80" placeholder="e.g. Paulo Coelho"></label>
+      <label>Book ID<input id="book-id" required maxlength="20" placeholder="e.g. BK-104"></label>
+      <label>Status<select id="book-status"><option value="available">Available</option><option value="borrowed">Borrowed</option></select></label>
+      <div class="dialog-actions"><button type="button" class="secondary-button" id="cancel-dialog">Cancel</button><button type="submit" class="primary-button">Save book</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
